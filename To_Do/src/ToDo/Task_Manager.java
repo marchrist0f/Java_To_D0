@@ -1,0 +1,29 @@
+package ToDo;
+import java.util.LinkedList;
+import java.io.File;  
+import java.io.IOException;
+
+public class Task_Manager {
+	
+	LinkedList<Task> tasks = new LinkedList<Task>(); //Linked-List Java
+	
+	public void addTask(Task task) {
+		
+		tasks.add(task);
+	}
+	
+	public void printTasks() {
+		
+		for(int i=0;i<tasks.size();i++) {
+			
+			System.out.println(tasks.get(i).getName());
+			System.out.println(tasks.get(i).getDate());
+			System.out.println(tasks.get(i).getDesc());
+			
+		}
+		
+	}
+	
+	
+	
+}
