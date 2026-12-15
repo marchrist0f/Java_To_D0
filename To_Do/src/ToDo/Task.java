@@ -1,5 +1,7 @@
 package ToDo;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 
 public class Task{
 	
@@ -39,6 +41,11 @@ public class Task{
 			return this.Task_Importance;
 		}
 		
+		public int getID() {
+			return this.Task_Id;
+		}
+		
+		
 		public void SetName(String Name) {
 			this.Task_Name=Name;
 		}
@@ -54,6 +61,7 @@ public class Task{
 		public void SetImp(int Importance) {
 			this.Task_Importance=Importance;
 		}
+		
 		
 		
 }

@@ -1,5 +1,8 @@
 package ToDo;
 import java.util.LinkedList;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+
 
 public class Task_Manager {
 	
@@ -14,12 +17,14 @@ public class Task_Manager {
 		
 		for(int i=0;i<tasks.size();i++) {
 			
+			System.out.println("ID: "+tasks.get(i).getID());
 			System.out.println(tasks.get(i).getName());
 			System.out.println(tasks.get(i).getDate());
 			System.out.println(tasks.get(i).getDesc());
+			System.out.println(tasks.get(i).getImportance());
+			System.out.println("----------------------");
 			
 		}
-		
 	}
 	
 	

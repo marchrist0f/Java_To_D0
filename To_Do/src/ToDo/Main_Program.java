@@ -1,12 +1,56 @@
 package ToDo;
 import java.util.Scanner;
+
 import java.util.LinkedList;
 import java.io.File;  
 import java.io.IOException;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
+import java.time.LocalDate;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.ResolverStyle;
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
+
+
+
+
+
 
 
 public class Main_Program {
 
+	public static boolean isValidDate(String input) {
+		DateTimeFormatter formatter=
+								DateTimeFormatter.ofPattern("d/M/uuuu")
+													.withResolverStyle(ResolverStyle.STRICT);
+		
+		try {
+			LocalDate.parse(input,formatter);
+			return true;
+		}catch (DateTimeParseException e) {
+			return false;
+		}
+	}
+	
+	public static void DescValidation(String Desc) {
+		
+		int chars=Desc.length();
+		
+		if(Desc.length()>100) {
+			System.out.println("Your Description must be until 100 Characters!");
+		}else {
+			System.out.println("Valid Description!");
+		}
+	}
+	
+	
+	
+	
+	
+	
 	public static void main(String[] args) {
 		
 		
@@ -16,16 +60,17 @@ public class Main_Program {
 		String Name="";
 		String Date="";
 		String Desc="";
-		int Id=1;
+		int Id=0;
 		int Imp=3;
 		
-		
+		LocalTime Current_D = LocalTime.now();  //Local Date and Time
 	
 		while(true) {
 			
 			
 			System.out.println("1.Add Task");
 			System.out.println("2.Modify a task");
+			System.out.println("3.Display all tasks");
 			
 			
 			System.out.print("Choose: ");
@@ -44,37 +89,38 @@ public class Main_Program {
 				Name=cmd.nextLine();
 				task.SetName(Name);
 				System.out.println("The name that you set is: "+task.getName());
-				System.out.print("Add a date for your Task: ");
-				Date=cmd.nextLine();
-				String[] parts = Date.split("/");
 				
-				int day=Integer.parseInt(parts[0]);
-				int month=Integer.parseInt(parts[1]);
-				int year=Integer.parseInt(parts[2]);
+				System.out.println("Current Date is: " + Current_D);
+				System.out.print("Add a date for your Task (Make sure is on the format D/M/Y): ");
+				Date=cmd.nextLine();
+				
+				while(!isValidDate(Date)) {
+					System.out.println("Invalid Daste Format!");
+					System.out.print("Enter a valid date: ");
+					Date=cmd.nextLine();
+				}
 				
 				task.SetDate(Date);
-			
-				while(year>=1900&&year<=1999) {
-					
-					System.out.println("We dont live in the 20th Century anymore!");
-					System.out.print("Please add a valid Date: ");
-					Date=cmd.nextLine();
-				}
 				
-				while(year>=2026&&year<=2100) {
-					System.out.println("We don't live in the future yet!");
-					System.out.println("And Remember Our future is up to us!");
-					
-					System.out.print("Please enter a valid Date: ");
-					Date=cmd.nextLine();
-				}
+				System.out.println("Write the description of your task: ");
+				Desc=cmd.nextLine();
 				
-				while(day<=0||month<=0 && day>=13||month>=30) {
-					
-					System.out.println("There are no negative months");
-					System.out.print("Please enter a valid Date: ");
-					Date=cmd.nextLine();
-				}
+				DescValidation(Desc);
+				
+				task.SetDesc(Desc);
+				
+				System.out.println("Add the Importance of your task (From 1-10) :");
+				Imp=cmd.nextInt();
+				task.SetImp(Imp);
+				
+				Id+=1;
+				
+				System.out.println("You new task Id is: ");
+				System.out.println("ID: "+task.getID());
+				
+				manager.addTask(task);
+				
+				break;
 				
 				
 			case"2":
@@ -84,7 +130,18 @@ public class Main_Program {
 				
 				System.out.println("Which Task should we modify?");
 				
+				manager.printTasks();
 				
+				break;
+				
+				
+			case"3":
+				
+				System.out.println("====== TASKS ======");
+				
+				manager.printTasks();
+				
+				break;
 			}
 			
 			
