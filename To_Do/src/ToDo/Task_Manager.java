@@ -28,6 +28,17 @@ public class Task_Manager {
 	}
 	
 	
+	public Task Find_ById(int id) {
+		
+		for(Task task : tasks) {
+			
+			if(task.getID()==id) {
+				return task;
+			}
+		}
+		return null;
+	}
+	
 	
 	
 	

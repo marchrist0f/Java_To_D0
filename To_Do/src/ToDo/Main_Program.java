@@ -63,6 +63,7 @@ public class Main_Program {
 		int Id=0;
 		int Imp=3;
 		
+		
 		LocalTime Current_D = LocalTime.now();  //Local Date and Time
 	
 		while(true) {
@@ -132,21 +133,71 @@ public class Main_Program {
 				
 				manager.printTasks();
 				
-				break;
+				String select;
 				
+				System.out.println("Select the task by entering the ID: ");
+				
+				int selectedId=Integer.parseInt(cmd.nextLine());
+				
+				Task selectedTask=manager.Find_ById(selectedId);
+				
+				
+				if(selectedTask==null) {
+					System.out.println("Task not found!");
+					break;
+				}
+				
+			System.out.println("Selectd Task Is: "+selectedTask.getName());
+				
+			System.out.println("1. Modify Name");
+			System.out.println("2. Modify Date");
+		    System.out.println("3. Modify Description");
+		    System.out.println("4. Modify Importance");
+		    System.out.println("0. Cancel");
+			
+		    System.out.print("Choose: ");
+		     select = cmd.nextLine();
+		    
+			switch(select) {
+					
+			case"1":
+					System.out.print("Enter a new task name: ");
+					String newName=cmd.nextLine();
+					
+					selectedTask.SetName(newName);
+					
+					System.out.println("Name successfully modified!");
+					
+					break;
+			case"2":
+				System.out.print("Enter a new task date: ");
+				String new_Date=cmd.nextLine();
+				
+				selectedTask.SetDate(new_Date);
+				
+				while(isValidDate(new_Date)) {
+					System.out.print("Please enter a valid date format!");
+					
+					System.out.println("Enter a valid date: ");
+					new_Date=cmd.nextLine();
+					
+					selectedTask.SetDate(new_Date);
+				}
+				
+				System.out.println("Date succesfully modified!");
+				
+				break;
 				
 			case"3":
 				
-				System.out.println("====== TASKS ======");
 				
-				manager.printTasks();
 				
 				break;
 			}
-			
-			
-			
 		}
+			
 	}
+	
+}
 
 }
